@@ -9,7 +9,7 @@ Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar re
 - Un navegador moderno con soporte para Fetch, `localStorage`, `structuredClone` y `AbortSignal.timeout`.
 - Abrí `index.html` directamente en el navegador. También podés servir el archivo desde un servidor estático local.
 - No requiere Node.js, Go, base de datos, backend ni instalación de paquetes.
-- Al abrir la página, Ronda consulta el `index.html` del repositorio público `rlapitzondo/ronda`. Si encuentra un número de versión superior al de esta copia, muestra un aviso con un enlace a GitHub. La comprobación requiere conexión a Internet; si falla, la aplicación sigue funcionando normalmente. No instala ni reemplaza archivos automáticamente. Al publicar cambios, incrementá `RONDA_VERSION` en `index.html`.
+- Al abrir la página, Ronda consulta el `index.html` de la rama `main` del repositorio público `rlapitzondo/ronda`. Si encuentra un número de versión superior al de esta copia, muestra un aviso con un enlace a GitHub. La comprobación requiere conexión a Internet; si falla, la aplicación sigue funcionando normalmente. No instala ni reemplaza archivos automáticamente. Al publicar cambios, incrementá `RONDA_VERSION` en `index.html`.
 - El proyecto no declara dependencias JavaScript de terceros. La interfaz solicita Google Fonts por CSS; si no hay conexión, utiliza fuentes alternativas del sistema. El botón de apoyo carga una imagen de Cafecito desde su CDN.
 - El mismo `index.html` puede abrirse en macOS, Windows y Linux.
 
