@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.42
+**Versión actual:** 0.1.43
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores. Esta versión se distribuye como el archivo independiente `index.html`; no requiere instalación, compilación ni paquetes adicionales.
 
@@ -24,6 +24,10 @@ Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar re
 - Autenticación por solicitud: ninguna, Bearer, Basic Auth con usuario y contraseña separados, o API Key en header/query.
 - Pestañas de respuesta para Body, Cookies, Headers y Variables; Body incluye un botón Copiar para llevar el contenido visible al portapapeles. Variables muestra una grilla por ámbito, valor y precedencia, con capturas al enviar (después del script previo) y luego del script de respuesta. Los resultados, el cURL y las variables capturadas se conservan por request durante la sesión; al volver a una solicitud se restaura su última ejecución. Limpiar borra también esas capturas.
 - Variables globales, de entorno, de colección y locales; historial de solicitudes; paginación asistida; scripts previos y posteriores; visor Network y consola con panel inferior ocultable y ajustable en altura; lateral, panel cURL, división Network/detalle y paneles editor/Response ajustables mediante divisores arrastrables; generación de cURL; y descarga de respuestas a archivo.
+
+## Apariencia
+
+El botón **Modo Claro/Modo Oscuro** de la barra superior alterna entre la apariencia oscura predeterminada y el tema claro. La preferencia se guarda en el almacenamiento local de ese navegador. Los enlaces adaptan su color al tema seleccionado para mantener el contraste.
 
 ## Colecciones y almacenamiento
 
