@@ -1,0 +1,117 @@
+# Ronda HTML
+
+**Versión actual:** 0.1.38
+
+Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores. Esta versión se distribuye como el archivo independiente `index.html`; no requiere instalación, compilación ni paquetes adicionales.
+
+## Requisitos y ejecución
+
+- Un navegador moderno con soporte para Fetch, `localStorage`, `structuredClone` y `AbortSignal.timeout`.
+- Abrí `index.html` directamente en el navegador. También podés servir el archivo desde un servidor estático local.
+- No requiere Node.js, Go, base de datos, backend ni instalación de paquetes.
+- Al abrir la página, Ronda consulta el `index.html` del repositorio público `rlapitzondo/ronda`. Si encuentra un número de versión superior al de esta copia, muestra un aviso con un enlace a GitHub. La comprobación requiere conexión a Internet; si falla, la aplicación sigue funcionando normalmente. No instala ni reemplaza archivos automáticamente. Al publicar cambios, incrementá `RONDA_VERSION` en `index.html`.
+- El proyecto no declara dependencias JavaScript de terceros. La interfaz solicita Google Fonts por CSS; si no hay conexión, utiliza fuentes alternativas del sistema. El botón de apoyo carga una imagen de Cafecito desde su CDN.
+- El mismo `index.html` puede abrirse en macOS, Windows y Linux.
+
+## Funciones
+
+- Colecciones y solicitudes con los métodos `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`, `TRACE` y `CONNECT`.
+- El menú `⋯` junto al encabezado **Colecciones** permite **Agregar colección** desde JSON o **Crear colección vacía**. El menú `⋯` de cada colección permite **Agregar Request**, **Ejecutar**, **Exportar JSON**, **Renombrar**, **Duplicar** y **Borrar**. Los nombres de colección no se repiten; borrar requiere confirmación, elimina sus solicitudes y siempre debe quedar al menos una colección. El Runner permite seleccionar solicitudes, ejecutar en modo funcional o de rendimiento, hacer varias iteraciones, programar una ejecución mientras Ronda siga abierta, establecer demoras y controlar logs, errores, respuestas, variables y envío de cookies del navegador. Cada solicitud tiene un menú `⋯` con **Renombrar**, **Borrar** y **Duplicar**. También se puede renombrar haciendo clic en la ruta superior. Los nombres no se pueden repetir dentro de una colección; las copias se insertan debajo de la original con `Copy` y un número si hace falta para mantener la unicidad.
+- Cada request que abrís desde la colección mantiene su propia pestaña; podés alternar entre pestañas o cerrarlas sin reemplazar la actual.
+- Edición de URL, query params, headers, autenticación, body, scripts y ajustes por request.
+- Importación de espacios de trabajo Ronda completos desde JSON (reemplaza los datos actuales después de confirmar), colecciones Postman en JSON y documentos OpenAPI/Swagger en JSON. Se crean solicitudes a partir de operaciones y se conservan ejemplos de parámetros y cuerpos compatibles. La importación YAML no está habilitada.
+- Body sin contenido, texto o JSON, `multipart/form-data` con campos de texto y archivos, `application/x-www-form-urlencoded`, binario y GraphQL.
+- Autenticación por solicitud: ninguna, Bearer, Basic Auth con usuario y contraseña separados, o API Key en header/query.
+- Pestañas de respuesta para Body, Cookies, Headers y Variables; Body incluye un botón Copiar para llevar el contenido visible al portapapeles. Variables muestra una grilla por ámbito, valor y precedencia, con capturas al enviar (después del script previo) y luego del script de respuesta. Los resultados, el cURL y las variables capturadas se conservan por request durante la sesión; al volver a una solicitud se restaura su última ejecución. Limpiar borra también esas capturas.
+- Variables globales, de entorno, de colección y locales; historial de solicitudes; paginación asistida; scripts previos y posteriores; visor Network y consola con panel inferior ocultable y ajustable en altura; lateral, panel cURL, división Network/detalle y paneles editor/Response ajustables mediante divisores arrastrables; generación de cURL; y descarga de respuestas a archivo.
+
+## Colecciones y almacenamiento
+
+Ronda guarda el espacio de trabajo en `localStorage` del navegador, bajo la clave `ronda.workspace.v2`. Esto incluye colecciones, requests, variables, credenciales y configuración. Los datos permanecen en el perfil local del navegador y no se sincronizan entre equipos. Exportá el espacio de trabajo o las colecciones para crear copias de seguridad. Desde `Espacio de trabajo → ⋯` podés importar, exportar o borrar el espacio local. La importación valida el JSON y pide confirmación antes de reemplazar los datos del navegador actual; borrar elimina los datos y deja una colección vacía para empezar. El menú `Historial → ⋯` permite exportar el historial a JSON o borrarlo.
+
+No hay un límite fijo de colecciones definido por la aplicación. El límite efectivo depende del almacenamiento disponible para el navegador y del tamaño total de los datos. Como las credenciales se guardan en texto legible y sin cifrado en `localStorage`, usá este piloto solo en un perfil confiable y evitá guardar secretos de producción. El historial y el panel Network/Consola son locales; los paneles Network y Consola se mantienen en memoria durante la sesión.
+
+## Variables
+
+Administrá variables con el botón del entorno y seleccioná el ámbito correspondiente:
+
+- **Globales**: disponibles para todas las colecciones.
+- **Entorno**: pertenecen al entorno activo, por ejemplo DEV o PROD.
+- **Colección**: pertenecen a una colección y se administran desde el editor de variables, seleccionando el ámbito **Colección** y la colección objetivo. No se asignan a un request.
+- **Locales**: temporales para la solicitud activa.
+
+Usá `{{nombre}}` en URL, parámetros, headers, cuerpos y autenticación. Si un mismo nombre está definido en varios ámbitos, prevalece la variable de **colección**, luego la de **entorno**, después la **local** y finalmente la **global**. Para mantener valores distintos, usá nombres distintos. Los valores vacíos, en blanco o `null` se ignoran y se busca el siguiente ámbito con un valor disponible; la pestaña Variables marca el ámbito efectivo con **Sí**. Al pasar el cursor sobre un campo de URL o del request que contiene `{{nombre}}`, Ronda muestra el valor efectivo y su ámbito.
+
+### Ejemplo: token Basic y Bearer
+
+1. En el request `POST` que obtiene el token, elegí **Basic Auth** y cargá usuario y contraseña en campos separados.
+2. En **Scripts**, habilitá el script posterior a la respuesta y guardá el token en una variable de colección:
+
+   ```javascript
+   const data = pm.response.json();
+   pm.collectionVariables.set('token', data.access_token);
+   ```
+
+3. En el request protegido, elegí **Bearer Token** y escribí `{{token}}` en el campo Token. Al enviar, Ronda resuelve la variable y genera el header `Authorization: Bearer …`.
+
+### Ejemplos de scripts posteriores
+
+En la pestaña **Scripts**, activá **Ejecutar estos scripts al enviar**. Para comprobar HTTP 200 y capturar `Code` si el status no fue 200:
+
+```javascript
+if (pm.response.code === 200) {
+  console.log('Request exitoso: HTTP 200');
+} else {
+  console.log('Error HTTP:', pm.response.code);
+  const body = pm.response.json();
+  if (body && body.Code !== undefined && body.Code !== null) {
+    pm.collectionVariables.set('errorCode', body.Code);
+    console.log('Code del error:', body.Code);
+  }
+}
+```
+
+Para borrar una variable de los ámbitos persistentes y vaciar la variable local temporal:
+
+```javascript
+const name = 'errorCode';
+pm.globals.unset(name);
+pm.environment.unset(name);
+pm.collectionVariables.unset(name);
+pm.variables.set(name, '');
+```
+
+`pm.response.code` es el status HTTP y `body.Code` es un campo del JSON. Para borrar en un solo ámbito, ejecutá únicamente su línea `unset`. La variable local se ignora al quedar vacía y se descarta al terminar el request. Estos ejemplos requieren una respuesta; si el envío termina por timeout, el script posterior no se ejecuta.
+
+La migración desde el formato anterior lleva la autenticación guardada a cada request que la utilizaba y elimina el catálogo de perfiles compartidos. Para los requests `GET` cuyo nombre o URL contiene `/descargas/denuncias`, la migración inicial selecciona Bearer `{{token}}`. La migración se ejecuta una sola vez por espacio de trabajo.
+
+## Body y archivos
+
+En **Body** elegí el formato según lo que espera la API. Para `multipart/form-data`, seleccioná nuevamente los archivos al abrir la sesión: el navegador no persiste el contenido seleccionado. Para respuestas descargables, usá **Guardar respuesta**; el navegador solicitará guardar el archivo.
+
+## Paginación
+
+El panel de paginación ayuda con parámetros `page`/`limit` y `offset`/`limit`. Actualiza la URL para la página seleccionada y conserva el dominio de URLs absolutas, los demás parámetros y el fragmento. Para `offset`, el salto usa el `limit` configurado (o 20 si no hay uno válido). El piloto no sigue automáticamente cursores ni enlaces `Link` devueltos por una API; configurá esos valores manualmente o con scripts.
+
+## Scripts
+
+Los scripts pre-request y post-response se guardan por request y se importan deshabilitados. Si hay código configurado pero la ejecución está deshabilitada, Ronda advierte antes de enviar. Al habilitarlos, Ronda los ejecuta en un `iframe` aislado con sandbox y una política de contenido que bloquea conexiones de red. El script puede leer y cambiar los ámbitos de variables expuestos por la API `pm` de Ronda, y puede escribir logs y pruebas.
+
+La ejecución de código arbitrario siempre requiere cuidado. Habilitá únicamente scripts que revisaste y entendés; un script habilitado puede alterar variables y solicitudes dentro de Ronda. La consola no debe usarse para copiar secretos en capturas o registros compartidos.
+
+## Solicitudes, CORS y límites del navegador
+
+Las solicitudes se ejecutan con `fetch` desde el navegador. Por eso se aplican CORS y las restricciones de métodos y headers del navegador; algunos servidores no permiten solicitudes cross-origin aunque funcionen desde Postman. El navegador controla las cookies y no permite configurar manualmente el header `Cookie` desde `fetch`. Ronda no puede desactivar la validación de certificados TLS del navegador ni cambiar su versión de HTTP. Si hay un error de CORS, comprobá la política de la API.
+
+El panel Network muestra hasta 100 requests de la sesión y cuenta cada intento, incluso si falla; el contador aparece entre paréntesis. Al seleccionar una fila podés inspeccionar headers y body del request y del response. Consola muestra eventos, errores y logs de scripts con hora; no es la vista del body crudo. Conserva hasta 300 líneas. **Limpiar** vacía esos paneles y la respuesta/cURL visible, sin borrar colecciones ni historial. El cURL queda acoplado como panel derecho que reduce el ancho del editor y se abre/cierra con el botón **Ver cURL**. El indicador **Heap JS** aparece solo cuando el navegador expone ese dato. El cURL incluye URL, headers y posiblemente credenciales o tokens: tratá el comando como información secreta.
+
+## Revisión de dependencias y seguridad
+
+La versión revisada no carga bibliotecas JavaScript externas ni tiene manifiesto de paquetes. El JavaScript de la aplicación está dentro de `index.html`. La excepción de recursos externos es Google Fonts por CSS y la imagen alojada en el CDN de Cafecito. Un análisis estático del archivo no reemplaza un escaneo de CVE de dependencias ni una auditoría de seguridad completa; no hay un inventario de paquetes instalados que permita ejecutar un análisis de vulnerabilidades de dependencias.
+
+Las principales precauciones del piloto son el almacenamiento local sin cifrado, la exposición de secretos en el cURL/Network y la pestaña Variables de respuesta (que muestra valores completos), además de la ejecución de scripts que el usuario habilite. Si un token o contraseña real quedó visible en una captura compartida, revocalo o rotalo.
+
+## Licencia
+
+No se declara una licencia de distribución en este repositorio. Consultá con el titular del proyecto antes de redistribuir o reutilizar el código.
+
