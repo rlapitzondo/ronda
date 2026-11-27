@@ -1,16 +1,16 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.44
+**Versión actual:** 0.1.45
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores. Esta versión se distribuye como el archivo independiente `index.html`; no requiere instalación, compilación ni paquetes adicionales.
 
 ## Requisitos y ejecución
 
 - Un navegador moderno con soporte para Fetch, `localStorage`, `structuredClone` y `AbortSignal.timeout`.
-- Abrí `index.html` directamente en el navegador. También podés servir el archivo desde un servidor estático local.
+- Abrí `index.html` directamente en el navegador. También podés servir el archivo desde un servidor estático local. La conexión con Google Drive requiere la versión publicada en HTTPS; el modo `file://` sigue disponible para el almacenamiento local.
 - No requiere Node.js, Go, base de datos, backend ni instalación de paquetes.
 - Al abrir la página, Ronda consulta el `index.html` de la rama `main` del repositorio público `rlapitzondo/ronda`. Si encuentra un número de versión superior al de esta copia, muestra un aviso con un enlace a GitHub. La comprobación requiere conexión a Internet; si falla, la aplicación sigue funcionando normalmente. No instala ni reemplaza archivos automáticamente. Al publicar cambios, incrementá `RONDA_VERSION` en `index.html`.
-- El proyecto no declara dependencias JavaScript de terceros. La interfaz solicita Google Fonts por CSS; si no hay conexión, utiliza fuentes alternativas del sistema. El botón de apoyo carga una imagen de Cafecito desde su CDN.
+- La interfaz carga Google Identity Services para la autorización opcional de Drive y solicita Google Fonts por CSS; si no hay conexión, utiliza fuentes alternativas del sistema. El botón de apoyo carga una imagen de Cafecito desde su CDN.
 - El mismo `index.html` puede abrirse en macOS, Windows y Linux.
 
 ## Funciones
@@ -21,6 +21,7 @@ Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar re
 - Edición de URL, query params, headers, autenticación, body, scripts y ajustes por request.
 - Importación de espacios de trabajo Ronda completos desde JSON (reemplaza los datos actuales después de confirmar), colecciones Postman en JSON y documentos OpenAPI/Swagger en JSON. Se crean solicitudes a partir de operaciones y se conservan ejemplos de parámetros y cuerpos compatibles. La importación YAML no está habilitada.
 - Body sin contenido, texto o JSON, `multipart/form-data` con campos de texto y archivos, `application/x-www-form-urlencoded`, binario y GraphQL.
+- Sincronización opcional del espacio completo con Google Drive desde `Espacio de trabajo → ⋯ → Google Drive…`. El archivo se guarda en la carpeta privada `Ronda/workspace.json` de la cuenta conectada.
 - Autenticación por solicitud: ninguna, Bearer, Basic Auth con usuario y contraseña separados, o API Key en header/query.
 - Pestañas de respuesta para Body, Cookies, Headers y Variables; Body incluye un botón Copiar para llevar el contenido visible al portapapeles. Variables muestra una grilla por ámbito, valor y precedencia, con capturas al enviar (después del script previo) y luego del script de respuesta. Los resultados, el cURL y las variables capturadas se conservan por request durante la sesión; al volver a una solicitud se restaura su última ejecución. Limpiar borra también esas capturas.
 - Variables globales, de entorno, de colección y locales; historial de solicitudes; paginación asistida; scripts previos y posteriores; visor Network y consola con panel inferior ocultable y ajustable en altura; lateral, panel cURL, división Network/detalle y paneles editor/Response ajustables mediante divisores arrastrables; generación de cURL; y descarga de respuestas a archivo.
@@ -31,7 +32,11 @@ El botón **Modo Claro/Modo Oscuro** de la barra superior alterna entre la apari
 
 ## Colecciones y almacenamiento
 
-Ronda guarda el espacio de trabajo en `localStorage` del navegador, bajo la clave `ronda.workspace.v2`. Esto incluye colecciones, requests, variables, credenciales y configuración. Los datos permanecen en el perfil local del navegador y no se sincronizan entre equipos. Exportá el espacio de trabajo o las colecciones para crear copias de seguridad. Desde `Espacio de trabajo → ⋯` podés importar, exportar o borrar el espacio local. La importación valida el JSON y pide confirmación antes de reemplazar los datos del navegador actual; borrar elimina los datos y deja una colección vacía para empezar. El menú `Historial → ⋯` permite exportar el historial a JSON o borrarlo.
+Ronda conserva una copia local del espacio en `localStorage`, bajo la clave `ronda.workspace.v2`. Desde `Espacio de trabajo → ⋯` podés importar, exportar o borrar esa copia. La importación valida el JSON y pide confirmación antes de reemplazar los datos del navegador actual; borrar elimina los datos y deja una colección vacía para empezar. El menú `Historial → ⋯` permite exportar el historial a JSON o borrarlo.
+
+La opción **Google Drive…** pide consentimiento con el scope `drive.file` y guarda el espacio completo en `Ronda/workspace.json` dentro del Drive de cada usuario; no se envían datos a una cuenta central ni se almacenan en Vercel. El primer guardado crea el archivo; desde otro equipo elegí **Cargar desde Drive** antes de guardar. La carga local pide confirmación. Tras cargar o crear el archivo, la sincronización automática puede mantenerse activada mientras Ronda siga abierta y autorizada. Si el token vence o se cierra la pestaña, reconectá desde el botón; al reconectar, Ronda vuelve a comparar la versión antes de guardar. La opción se puede pausar y también se puede guardar o cargar manualmente.
+
+Ronda conserva en este navegador el ID y la versión de Drive asociada, pero no el access token ni un refresh token. El token se mantiene solo en memoria y vence; por eso el navegador debe permanecer abierto para el auto-sync y se requiere reconexión tras cerrar o vencer sesión. Antes de una actualización, Ronda consulta la versión del archivo y bloquea el guardado si detecta cambios remotos, preservando la copia local. La API web de Drive no ofrece aquí un bloqueo transaccional documentado para dos guardados que ocurran exactamente al mismo tiempo; en esa carrera estrecha, un backend con coordinación sería necesario para garantizar exclusión mutua. Exportá JSON como copia de seguridad adicional.
 
 No hay un límite fijo de colecciones definido por la aplicación. El límite efectivo depende del almacenamiento disponible para el navegador y del tamaño total de los datos. Como las credenciales se guardan en texto legible y sin cifrado en `localStorage`, usá este piloto solo en un perfil confiable y evitá guardar secretos de producción. El historial y el panel Network/Consola son locales; los paneles Network y Consola se mantienen en memoria durante la sesión.
 
