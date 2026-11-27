@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.43
+**Versión actual:** 0.1.44
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores. Esta versión se distribuye como el archivo independiente `index.html`; no requiere instalación, compilación ni paquetes adicionales.
 
@@ -117,5 +117,5 @@ Las principales precauciones del piloto son el almacenamiento local sin cifrado,
 
 ## Licencia
 
-Este proyecto se publica bajo la licencia [MIT](LICENSE). Permite usar, modificar, redistribuir y vender copias o derivados, siempre que se conserven el aviso de copyright y el texto de la licencia. El código se ofrece sin garantía, según los términos incluidos en `LICENSE`.
+Este proyecto se publica bajo la licencia [Apache 2.0](LICENSE). Permite usar, modificar, redistribuir y vender copias o derivados, con las condiciones de conservar los avisos correspondientes y distribuir una copia de la licencia. Incluye una concesión explícita de patentes de quienes contribuyen, según los términos incluidos en `LICENSE`.
 
