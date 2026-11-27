@@ -113,5 +113,5 @@ Las principales precauciones del piloto son el almacenamiento local sin cifrado,
 
 ## Licencia
 
-No se declara una licencia de distribución en este repositorio. Consultá con el titular del proyecto antes de redistribuir o reutilizar el código.
+Este proyecto se publica bajo la licencia [MIT](LICENSE). Permite usar, modificar, redistribuir y vender copias o derivados, siempre que se conserven el aviso de copyright y el texto de la licencia. El código se ofrece sin garantía, según los términos incluidos en `LICENSE`.
 
