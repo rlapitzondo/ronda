@@ -124,6 +124,11 @@ Las principales precauciones del piloto son el almacenamiento local sin cifrado,
 
 El script de ejemplo exporta colecciones, entornos y variables globales de un workspace. Seguí la [guía de exportación de Postman](EXPORTAR_POSTMAN.md) para generar la API key, preparar Python, ejecutarlo y conocer sus límites.
 
+## Guías de sincronización
+
+- [HowTo: usar Google Drive](HOWTO_GOOGLE_DRIVE.md)
+- [HowTo: usar GitHub](HOWTO_GITHUB.md)
+
 ## Licencia
 
 Este proyecto se publica bajo la licencia [Apache 2.0](LICENSE). Permite usar, modificar, redistribuir y vender copias o derivados, con las condiciones de conservar los avisos correspondientes y distribuir una copia de la licencia. Incluye una concesión explícita de patentes de quienes contribuyen, según los términos incluidos en `LICENSE`.
