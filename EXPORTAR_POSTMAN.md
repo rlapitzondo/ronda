@@ -61,15 +61,42 @@ La variable solo contiene una ruta; no pongas la API key allí.
 
 ## 5. Archivos generados
 
-El script exporta estos datos del workspace:
+El script escribe todos los archivos bajo `POSTMAN_EXPORT_DIR` (o `~/PostmanExport` si no configuraste esa variable):
 
-- `collections/<nombre>.json`: detalle JSON de cada colección.
-- `environments/<nombre>.json`: detalle JSON de cada entorno.
+- `ronda-workspace.json`: un único workspace nativo de Ronda con todas las colecciones descargadas correctamente, sus requests, variables de colección, los entornos descargados y las variables globales. Es la salida recomendada para importar todo de una vez.
+- `collections/<nombre>.json`: una colección individual en el formato Postman Collection v2.1, compatible con la importación de colecciones de Ronda.
+- `environments/<nombre>.json`: detalle JSON de cada entorno de Postman.
 - `globals.json`: variables globales del workspace.
 
-Los tres destinos se encuentran dentro de `POSTMAN_EXPORT_DIR` (o de `~/PostmanExport` si no configuraste esa variable). El script no borra la carpeta antes de exportar; puede dejar archivos antiguos de ejecuciones anteriores. Si necesitás una copia limpia, elegí una carpeta de salida nueva y vacía. Protegé esa carpeta: los JSON de entornos y globals pueden contener valores sensibles. Revisalos y guardalos de forma segura; no los agregues al repositorio.
+El directorio no se borra antes de exportar; puede conservar archivos de ejecuciones anteriores. Si necesitás una copia limpia, elegí una carpeta de salida nueva y vacía. Protegé esa carpeta: los archivos de variables pueden contener datos sensibles. El script no imprime ni guarda la API key que ingresaste, pero los valores exportados de Postman pueden ser sensibles.
 
-La lista de colecciones usa páginas de hasta 100 registros y espera 1,1 segundos entre páginas; las colecciones y entornos se descargan individualmente con pausas de 0,3 segundos. Globals se obtiene con el endpoint de variables globales del workspace. Los endpoints y parámetros se pueden consultar en la [API de colecciones](https://learning.postman.com/api-docs/api-reference/collections/get-collections), la [API de entornos](https://learning.postman.com/api-docs/api-reference/environments/get-environments/) y [Get global variables](https://learning.postman.com/api-docs/api-reference/workspaces/get-workspace-global-variables).
+La lista de colecciones usa páginas de hasta 100 registros y espera 1,1 segundos entre páginas; colecciones y entornos se descargan individualmente con pausas de 0,3 segundos. Globals se obtiene del endpoint de variables globales. Postman documenta la respuesta de colección como un objeto `collection` que contiene `info` e `item`, los entornos como un objeto `environment` con `values` y las variables globales bajo `values`; el script normaliza esos envoltorios al generar el workspace nativo. Consultá la [API de colecciones](https://learning.postman.com/api-docs/api-reference/collections/get-collection), la [API de entornos](https://learning.postman.com/api-docs/api-reference/environments/get-environment) y [Get global variables](https://learning.postman.com/api-docs/api-reference/workspaces/get-workspace-global-variables).
+
+## Importar todas las colecciones en Ronda
+
+1. Abrí Ronda y elegí **Espacio de trabajo → ⋯ → Importar espacio de trabajo…**.
+2. Seleccioná `ronda-workspace.json` dentro de la carpeta de salida.
+3. Confirmá el reemplazo del workspace local cuando Ronda lo solicite. La importación carga todas las colecciones y variables del archivo en una sola acción.
+
+Para importar una sola colección, elegí la opción de importar colección y seleccioná un archivo de `collections/`. Los archivos individuales de `environments/` y `globals.json` se conservan para consulta o respaldo; para importarlos junto con todas las colecciones, usá `ronda-workspace.json`.
+
+Si alguna colección o entorno falló al descargarse, el workspace consolidado incluye solo los elementos obtenidos correctamente y el script lo advierte al terminar. Repetí la exportación después de resolver el error antes de tratarlo como una copia completa.
+
+## Qué se conserva y qué se transforma
+
+El archivo consolidado usa el formato nativo de Ronda para que la importación de múltiples colecciones sea una sola acción. Conserva los nombres de colecciones, requests, URLs, métodos compatibles, query params, headers, cuerpos compatibles, variables habilitadas y tipos de autenticación Bearer, Basic y API Key. Los requests anidados en carpetas Postman se aplanan porque Ronda no tiene carpetas; el nombre de cada request incluye su ruta, por ejemplo `Carpeta / Subcarpeta / Request`.
+
+El modelo de Ronda no representa todos los metadatos de Postman. En particular:
+
+- Los scripts pre-request y post-response se incluyen, pero quedan deshabilitados por seguridad.
+- Los archivos binarios y adjuntos conservan el nombre o la ruta de origen, no sus bytes; hay que volver a seleccionar los archivos en Ronda.
+- Ronda usa mapas simples de nombre/valor para variables: los valores deshabilitados se omiten y los flags de secreto o metadatos de Postman no se conservan. Si Postman no devuelve el valor de una variable secreta, Ronda la recibe vacía.
+- Autenticación OAuth, Digest, AWS y otros tipos no representados por Ronda no se convierten; los tipos admitidos son Bearer, Basic y API Key.
+- Un método HTTP que Ronda no admite se convierte a `GET` y su método original queda anotado en el nombre del request.
+- Descripciones/metadatos de colecciones y entornos, responses de ejemplo, mocks, monitors, flows, APIs/especificaciones e historial del workspace no forman parte del workspace nativo exportado.
+- Si Postman no devuelve ningún entorno utilizable, el archivo usa un entorno `DEV` vacío para cumplir el modelo de Ronda.
+
+El script sigue exportando los JSON individuales de colecciones, entornos y globals además del archivo consolidado.
 
 ## Errores y límites
 
