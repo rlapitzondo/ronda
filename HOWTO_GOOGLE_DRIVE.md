@@ -23,13 +23,13 @@ La búsqueda se limita a los archivos visibles con el permiso `drive.file`. Por 
 
 1. Abrí el panel de Drive y pulsá **Cargar desde Drive**. Si no existe aún la carpeta o el archivo, Ronda informa que primero hay que guardarlo desde el navegador que tiene el workspace inicial.
 2. Ronda valida que `workspace.json` tenga el formato de un workspace de Ronda.
-3. Antes de importar, muestra una confirmación: cargar reemplaza las colecciones, variables, entornos e historial actuales de este navegador. Cancelá si querés conservar el estado local; también podés exportarlo previamente como JSON.
+3. Antes de importar, compara el número de colecciones local y remoto. Si Drive tiene menos, el aviso indica cuántas colecciones locales reemplazará. La confirmación también aclara que sustituye variables, entornos e historial; exportá el workspace local antes si querés conservarlo.
 
 La asociación de este navegador guarda localmente el ID del archivo, su versión y la preferencia de auto-sync. La carga no reemplaza esos datos hasta que confirmes.
 
 ## Guardado manual, conflictos y auto-sync
 
-**Guardar en Drive** crea la carpeta/archivo en el primer guardado. En los siguientes, Ronda comprueba primero la versión actual del archivo. Si cambió desde la última carga o guardado, bloquea la escritura y conserva el workspace local; cargá la versión remota antes de resolver el conflicto. Si el workspace no cambió, Ronda no vuelve a subir el JSON.
+**Guardar en Drive** crea la carpeta/archivo en el primer guardado. En los siguientes, Ronda compara el contador interno `version` del archivo de Drive; la hora local del navegador no decide cuál workspace es más nuevo. Si ese contador no está disponible, convierte `modifiedTime` RFC 3339 al instante UTC y compara la huella del JSON. Un contador distinto con el mismo contenido sincronizado actualiza la referencia y no genera un conflicto falso. Si el JSON remoto sí cambió, Ronda bloquea la escritura y muestra la revisión, fecha y cantidad de colecciones en ambos lados; conserva el workspace local. Si el workspace no cambió, no vuelve a subir el JSON.
 
 Drive ofrece una casilla **Sincronizar cambios automáticamente**. Empieza deshabilitada y se habilita cuando este navegador tiene un archivo asociado. La preferencia está apagada al crear el archivo o al cargarlo; activala expresamente para sincronizar cambios locales mientras Ronda esté abierta y autorizada. Cada cambio local espera aproximadamente 1,4 segundos antes de intentar guardar. Cada intento vuelve a comparar la versión remota.
 
@@ -44,6 +44,6 @@ La actualización de Drive no es un bloqueo transaccional entre dispositivos: do
 - **401 / autorización vencida:** pulsá **Conectar cuenta Google** y autorizá de nuevo.
 - **403:** revisá el permiso de Drive concedido y que la cuenta tenga acceso al archivo.
 - **No hay workspace o carpeta:** guarda primero desde el navegador que tiene el workspace inicial.
-- **Conflicto de versión:** no se sobrescribió el archivo; cargá la versión remota antes de volver a guardar.
+- **Conflicto de Drive:** el JSON remoto cambió desde la última sincronización, así que no se guardó ni se reemplazó el workspace local. Revisá en el aviso la cantidad de colecciones de cada lado; exportá la copia local antes de cargar la remota.
 
 La integración de Drive incluye operaciones manuales de guardar y cargar, además del auto-sync opcional descrito arriba. No realiza sincronización cuando la página está cerrada.
