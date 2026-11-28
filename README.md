@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.80
+**Versión actual:** 0.1.81
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
 
@@ -21,7 +21,7 @@ Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar re
 - El menú `⋯` junto al encabezado **Colecciones** permite **Agregar colección(es) desde JSON** para seleccionar varios archivos, **Importar carpeta de colecciones…** para recorrer una carpeta y sus subcarpetas, o **Crear colección vacía**. El menú `⋯` de cada colección permite **Agregar Request**, **Ejecutar**, **Exportar JSON**, **Renombrar**, **Duplicar** y **Borrar**. Los nombres de colección no se repiten; borrar requiere confirmación y elimina sus solicitudes. También se puede borrar la última colección: Ronda avisa que el workspace quedará sin colecciones y permite luego crear o importar otra desde el menú de Colecciones. El Runner permite seleccionar solicitudes, ejecutar en modo funcional o de rendimiento, hacer varias iteraciones, programar una ejecución mientras Ronda siga abierta, establecer demoras y controlar logs, errores, respuestas, variables y envío de cookies del navegador. Cada solicitud tiene un menú `⋯` con **Renombrar**, **Borrar** y **Duplicar**. También se puede renombrar haciendo clic en la ruta superior. Los nombres no se pueden repetir dentro de una colección; las copias se insertan debajo de la original con `Copy` y un número si hace falta para mantener la unicidad.
 - Cada request que abrís desde la colección mantiene su propia pestaña; podés alternar entre pestañas o cerrarlas sin reemplazar la actual. Un punto naranja indica cambios sin guardar y desaparece cuando guardás el request.
 - Edición de URL, query params, headers, autenticación, body, scripts y ajustes por request.
-- Importación de espacios de trabajo Ronda completos desde JSON (reemplaza los datos actuales después de confirmar), colecciones Postman en JSON y documentos OpenAPI/Swagger en JSON. Se crean solicitudes a partir de operaciones y se conservan ejemplos de parámetros y cuerpos compatibles. La importación YAML no está habilitada.
+- Importación de espacios de trabajo Ronda completos desde JSON (reemplaza los datos actuales después de confirmar), colecciones JSON exportadas por Ronda o colecciones Postman, y documentos OpenAPI/Swagger en JSON. Se crean solicitudes a partir de operaciones y se conservan ejemplos de parámetros y cuerpos compatibles. La importación YAML no está habilitada.
 - Body sin contenido, texto o JSON, `multipart/form-data` con campos de texto y archivos, `application/x-www-form-urlencoded`, binario y GraphQL.
 - Sincronización opcional del espacio completo con Google Drive desde `Espacio de trabajo → ⋯ → Google Drive…`; el archivo se guarda en `Ronda/workspace.json` de la cuenta conectada.
 - Autenticación por solicitud: ninguna, Bearer, Basic Auth con usuario y contraseña separados, o API Key en header/query.
