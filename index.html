@@ -64,7 +64,7 @@ body.resizing-panel-y,body.resizing-panel-y *{cursor:row-resize!important;user-s
 <style>
 :root{--link-color:#a9c8ff}
 .app a{color:var(--link-color);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-.app a:hover{filter:brightness(1.15)}
+.app a:hover{filter:brightness(1.15)}.help-content a{color:var(--link-color);font-size:14px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.help-content a:hover{filter:brightness(1.18)}
 body[data-theme="light"]{--bg:#f4f7f5;--panel:#fff;--line:#d3ddd7;--muted:#53615a;--text:#1b2822;--mint:#16734d;--green:#187748;--orange:#98570d;--blue:#345ba8;--red:#b42332;--link-color:#0645ad;color-scheme:light}
 body[data-theme="light"] .top,body[data-theme="light"] .sidebar,body[data-theme="light"] .response,body[data-theme="light"] .network-dock,body[data-theme="light"] .dock-toggle-bar,body[data-theme="light"] .curl-drawer,body[data-theme="light"] .request-config-panel{background:#fff;color:var(--text)}
 body[data-theme="light"] .top,body[data-theme="light"] .sidebar,body[data-theme="light"] .dock-head,body[data-theme="light"] .curl-head,body[data-theme="light"] .responsehead,body[data-theme="light"] .status-bar{border-color:var(--line)}
@@ -182,7 +182,7 @@ pm.variables.set(name, '');</code></pre><p><code>pm.response.code</code> es el s
 <div class="menu request-menu" id="requestMenu" role="menu"><button id="renameRequestMenu" role="menuitem">Renombrar</button><button id="duplicateRequestMenu" role="menuitem">Duplicar</button><button id="deleteRequestMenu" role="menuitem">Borrar</button></div><div class="menu collection-menu" id="collectionMenu" role="menu"><button id="addRequestCollectionMenu" role="menuitem">Agregar Request</button><button id="runCollectionMenu" role="menuitem">Ejecutar</button><button id="exportCollectionMenu" role="menuitem">Exportar JSON</button><button id="renameCollectionMenu" role="menuitem">Renombrar</button><button id="duplicateCollectionMenu" role="menuitem">Duplicar</button><button id="deleteCollectionMenu" role="menuitem">Borrar</button></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const RONDA_VERSION='0.1.81';
+const RONDA_VERSION='0.1.82';
 for(const id of ['appVersion','footerVersion','helpVersion']){const el=document.getElementById(id);if(el)el.textContent='v'+RONDA_VERSION}
 const THEME_KEY='ronda.theme';function setTheme(theme){const selected=theme==='light'?'light':'dark';document.body.dataset.theme=selected;const button=document.querySelector('#themeToggle');if(button){const next=selected==='light'?'Modo Oscuro':'Modo Claro';button.textContent=next;button.setAttribute('aria-label','Cambiar a '+next);button.title='Cambiar a '+next;button.setAttribute('aria-pressed',String(selected==='light'))}try{localStorage.setItem(THEME_KEY,selected)}catch{}}let savedTheme='dark';try{savedTheme=localStorage.getItem(THEME_KEY)||'dark'}catch{}setTheme(savedTheme);document.querySelector('#themeToggle').onclick=()=>setTheme(document.body.dataset.theme==='light'?'dark':'light');
 const STORE='ronda.workspace.v2',STORE_STAMP=STORE+'.savedAt',WORKSPACE_DB='ronda.workspace.large.v1',REQUEST_TABS_STORE='ronda.requestTabs.v1';

@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.81
+**Versión actual:** 0.1.82
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
 
