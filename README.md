@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.78
+**Versión actual:** 0.1.79
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
 
@@ -107,7 +107,7 @@ El panel de paginación ayuda con parámetros `page`/`limit` y `offset`/`limit`.
 
 ## Scripts
 
-Los scripts pre-request y post-response se guardan por request y se importan deshabilitados. Si hay código configurado pero la ejecución está deshabilitada, Ronda advierte antes de enviar. Al habilitarlos, Ronda los ejecuta en un `iframe` aislado con sandbox y una política de contenido que bloquea conexiones de red. El script puede leer y cambiar los ámbitos de variables expuestos por la API `pm` de Ronda, y puede escribir logs y pruebas.
+Los scripts pre-request y post-response se guardan por request y se ejecutan automáticamente al enviar cuando tienen código ejecutable. Las líneas cuyo primer contenido es `//` se muestran en gris; si el cajón contiene solo líneas comentadas o espacios, no se ejecuta. Ronda los ejecuta en un `iframe` aislado con sandbox y una política de contenido que bloquea conexiones de red. El script puede leer y cambiar los ámbitos de variables expuestos por la API `pm` de Ronda, y puede escribir logs y pruebas.
 
 La ejecución de código arbitrario siempre requiere cuidado. Habilitá únicamente scripts que revisaste y entendés; un script habilitado puede alterar variables y solicitudes dentro de Ronda. La consola no debe usarse para copiar secretos en capturas o registros compartidos.
 
