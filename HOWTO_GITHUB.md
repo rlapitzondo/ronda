@@ -14,17 +14,18 @@ No elijas el repositorio público `rlapitzondo/ronda`: contiene el código de Ro
 
 1. En GitHub, abrí [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new) e iniciá sesión si te lo pide.
 2. Elegí tu cuenta como **Resource owner**.
-3. En **Repository access**, seleccioná **Only select repositories** y elegí únicamente el repositorio privado `Ronda`.
-4. En permisos del repositorio, asigná **Contents: Read and write**. Ronda también consulta metadatos y la lista de repositorios privados para verificar el dueño, privacidad y alcance del token; esas consultas requieren **Metadata: Read**, que GitHub incluye como permiso base del repositorio.
-5. Generá el token y copialo. No uses un token classic, no lo pegues en una terminal ni lo guardes en un archivo, issue o captura. **Ronda nunca pide tu contraseña de GitHub.**
+3. En **Repository access**, seleccioná **Only select repositories** y elegí únicamente el repositorio privado que después vas a indicar por URL en Ronda. No selecciones otros repositorios.
+4. Si aparece la opción de vencimiento, conviene elegir **No expiration** para no tener que renovar el token. Si GitHub o la política de tu cuenta obliga a fijar una fecha, elegí el plazo permitido; al vencer, tendrás que crear otro token y volver a pegarlo en Ronda.
+5. En permisos del repositorio, asigná **Contents: Read and write**. Ronda también consulta metadatos y la lista de repositorios privados para verificar el dueño, privacidad y alcance del token; esas consultas requieren **Metadata: Read**, que GitHub incluye como permiso base del repositorio.
+6. Generá el token y copialo. No uses un token classic, no lo pegues en una terminal ni lo guardes en un archivo, issue o captura. **Ronda nunca pide tu contraseña de GitHub.**
 
 GitHub explica cómo limitar un [fine-grained token a repositorios seleccionados](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens). La API de listado requiere Metadata read y la API de archivos requiere Contents write: [repositorios](https://docs.github.com/en/rest/repos/repos?apiVersion=2022-11-28) y [contenidos](https://docs.github.com/en/rest/repos/contents?apiversion=2022-11-28).
 
 ## 3. Asociar el repo en Ronda
 
 1. En Ronda, pulsá el icono de GitHub junto a `DEV · variables` o abrí `Espacio de trabajo → ⋯ → GitHub…`.
-2. Pegá la URL del repositorio privado y el fine-grained token.
-3. Marcá la confirmación de que el token está limitado solo a ese repo y pulsá **Validar token y asociar**.
+2. Pegá la URL del repositorio privado y el fine-grained token. La URL debe identificar el mismo y único repositorio que seleccionaste en **Repository access**.
+3. Revisá el nombre/URL y marcá la casilla **Confirmo que verifiqué que el token fino está restringido solo al repositorio privado cuya URL ingresé arriba**. Este check aparece en la pantalla **Usar GitHub** y es obligatorio; marcálo solo después de comprobar el alcance en GitHub. Luego pulsá **Autorizar y asociar**.
 4. Ronda verifica la identidad de la cuenta, que el repositorio indicado pertenezca a esa cuenta y sea privado, que tengas permiso de escritura, y que el token no tenga acceso a otros repositorios privados. Si falla alguna comprobación, corrige la URL, el tipo de repositorio o los permisos del token y volvé a intentarlo.
 
 La app no guarda el token en `localStorage`, en Git ni en el archivo JSON: lo mantiene solo en memoria mientras la pestaña siga abierta. En el navegador persiste únicamente la referencia del repo, la rama y el SHA asociado. Después de recargar Ronda, pegá el token de nuevo y validá la asociación para recuperar acceso. GitHub señala que los fine-grained tokens tienen acceso de lectura a todos los repositorios públicos; Ronda nunca los usa como destino y rechaza expresamente el repo público de código.
