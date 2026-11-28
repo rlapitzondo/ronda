@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.79
+**Versión actual:** 0.1.80
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
 
@@ -99,7 +99,7 @@ La migración desde el formato anterior lleva la autenticación guardada a cada 
 
 ## Body y archivos
 
-En **Body** elegí el formato según lo que espera la API. Para `multipart/form-data`, seleccioná nuevamente los archivos al abrir la sesión: el navegador no persiste el contenido seleccionado. Para respuestas descargables, usá **Guardar respuesta**; el navegador solicitará guardar el archivo.
+En **Body** elegí el formato según lo que espera la API. El JSON se muestra con colores por tipo de dato y señala en rojo la línea del error cuando el contenido no es válido, tanto al editar el request como al revisar el response. Para `multipart/form-data`, seleccioná nuevamente los archivos al abrir la sesión: el navegador no persiste el contenido seleccionado. Para respuestas descargables, usá **Guardar respuesta**; el navegador solicitará guardar el archivo.
 
 ## Paginación
 
