@@ -120,7 +120,7 @@ body[data-theme="light"] .newcollection{border-color:#b9c9bf}
 .drive-indicator[data-state="syncing"] #driveStatusDot{background:#4e9df5}
 .drive-indicator[data-state="error"] #driveStatusDot{background:#e34848}
 body[data-theme="light"] #driveStatusDot{border-color:#fff}
-.script-warning{font-size:11px;line-height:1.45}
+.script-warning{font-size:10px!important;line-height:1.4}
 .status.error,.response.error,.console-line.error,#driveStatus.error,.error-word{color:var(--red)!important}
 body[data-theme="light"] .status.error,body[data-theme="light"] .response.error,body[data-theme="light"] .console-line.error,body[data-theme="light"] #driveStatus.error,body[data-theme="light"] .error-word{color:#b42318!important}
 .network-status-error{color:var(--red)!important}body[data-theme="light"] .network-status-error{color:#b42318!important}
@@ -181,7 +181,7 @@ pm.variables.set(name, '');</code></pre><p><code>pm.response.code</code> es el s
 <div class="menu request-menu" id="requestMenu" role="menu"><button id="renameRequestMenu" role="menuitem">Renombrar</button><button id="duplicateRequestMenu" role="menuitem">Duplicar</button><button id="deleteRequestMenu" role="menuitem">Borrar</button></div><div class="menu collection-menu" id="collectionMenu" role="menu"><button id="addRequestCollectionMenu" role="menuitem">Agregar Request</button><button id="runCollectionMenu" role="menuitem">Ejecutar</button><button id="exportCollectionMenu" role="menuitem">Exportar JSON</button><button id="renameCollectionMenu" role="menuitem">Renombrar</button><button id="duplicateCollectionMenu" role="menuitem">Duplicar</button><button id="deleteCollectionMenu" role="menuitem">Borrar</button></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const RONDA_VERSION='0.1.62';
+const RONDA_VERSION='0.1.63';
 for(const id of ['appVersion','footerVersion','helpVersion']){const el=document.getElementById(id);if(el)el.textContent='v'+RONDA_VERSION}
 const THEME_KEY='ronda.theme';function setTheme(theme){const selected=theme==='light'?'light':'dark';document.body.dataset.theme=selected;const button=document.querySelector('#themeToggle');if(button){const next=selected==='light'?'Modo Oscuro':'Modo Claro';button.textContent=next;button.setAttribute('aria-label','Cambiar a '+next);button.title='Cambiar a '+next;button.setAttribute('aria-pressed',String(selected==='light'))}try{localStorage.setItem(THEME_KEY,selected)}catch{}}let savedTheme='dark';try{savedTheme=localStorage.getItem(THEME_KEY)||'dark'}catch{}setTheme(savedTheme);document.querySelector('#themeToggle').onclick=()=>setTheme(document.body.dataset.theme==='light'?'dark':'light');
 const STORE='ronda.workspace.v2',STORE_STAMP=STORE+'.savedAt',WORKSPACE_DB='ronda.workspace.large.v1';
