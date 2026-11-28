@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.59
+**Versión actual:** 0.1.60
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores. Esta versión se distribuye como el archivo independiente `index.html`; no requiere instalación, compilación ni paquetes adicionales.
 
@@ -66,7 +66,7 @@ Usá `{{nombre}}` en URL, parámetros, headers, cuerpos y autenticación. Si un 
 
 ### Ejemplos de scripts posteriores
 
-En la pestaña **Scripts**, activá **Ejecutar estos scripts al enviar**. Para comprobar HTTP 200 y capturar `Code` si el status no fue 200:
+En la pestaña **Scripts**, los scripts se ejecutan automáticamente al enviar si el campo correspondiente contiene código; si está vacío, no se ejecuta. Ejecutá solo scripts de fuentes confiables. Para comprobar HTTP 200 y capturar `Code` si el status no fue 200:
 
 ```javascript
 if (pm.response.code === 200) {
