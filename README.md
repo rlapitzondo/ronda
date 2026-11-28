@@ -120,6 +120,10 @@ La versión revisada no carga bibliotecas JavaScript externas ni tiene manifiest
 
 Las principales precauciones del piloto son el almacenamiento local sin cifrado, la exposición de secretos en el cURL/Network y la pestaña Variables de respuesta (que muestra valores completos), además de la ejecución de scripts que el usuario habilite. Si un token o contraseña real quedó visible en una captura compartida, revocalo o rotalo.
 
+## Exportar un workspace de Postman
+
+El script de ejemplo exporta colecciones, entornos y variables globales de un workspace. Seguí la [guía de exportación de Postman](EXPORTAR_POSTMAN.md) para generar la API key, preparar Python, ejecutarlo y conocer sus límites.
+
 ## Licencia
 
 Este proyecto se publica bajo la licencia [Apache 2.0](LICENSE). Permite usar, modificar, redistribuir y vender copias o derivados, con las condiciones de conservar los avisos correspondientes y distribuir una copia de la licencia. Incluye una concesión explícita de patentes de quienes contribuyen, según los términos incluidos en `LICENSE`.
