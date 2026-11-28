@@ -2,12 +2,14 @@
 
 **Versión actual:** 0.1.76
 
-Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores. Esta versión se distribuye como el archivo independiente `index.html`; no requiere instalación, compilación ni paquetes adicionales.
+Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
+
+**Recomendado: [usar Ronda desde el sitio publicado](https://ronda.radargear.tech/).** Ese enlace apunta a la versión que Vercel sirve después de cada publicación, así todos acceden al mismo sitio actualizado sin descargar ni reemplazar archivos. El archivo independiente `index.html` también se puede abrir localmente para trabajar sin conexión o revisar cambios locales.
 
 ## Requisitos y ejecución
 
 - Un navegador moderno con soporte para Fetch, `localStorage`, `structuredClone` y `AbortSignal.timeout`.
-- Abrí `index.html` directamente en el navegador. También podés servir el archivo desde un servidor estático local. La conexión con Google Drive requiere la versión publicada en HTTPS; el modo `file://` sigue disponible para el almacenamiento local.
+- Para el uso habitual, abrí [ronda.radargear.tech](https://ronda.radargear.tech/). Para trabajar sin conexión o revisar una copia local, abrí `index.html` directamente o servilo desde un servidor estático local. Google Drive requiere un origen HTTPS autorizado; `file://` queda disponible para el almacenamiento local.
 - No requiere Node.js, Go, base de datos, backend ni instalación de paquetes.
 - Al abrir la página, Ronda consulta el `index.html` de la rama `main` del repositorio público `rlapitzondo/ronda`. Si encuentra un número de versión superior al de esta copia, muestra un aviso con un enlace a GitHub. La comprobación requiere conexión a Internet; si falla, la aplicación sigue funcionando normalmente. No instala ni reemplaza archivos automáticamente. Al publicar cambios, incrementá `RONDA_VERSION` en `index.html`.
 - La interfaz carga Google Identity Services para la autorización opcional de Drive y solicita Google Fonts por CSS; si no hay conexión, utiliza fuentes alternativas del sistema. El botón de apoyo carga una imagen de Cafecito desde su CDN.
