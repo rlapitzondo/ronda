@@ -1,18 +1,4 @@
 const APP_ORIGIN = 'https://ronda.radargear.tech';
-const DEFAULT_ALLOWED_HOSTS = ['servicios-tst.lacaja.com.ar'];
-const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
-const MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
-const REQUEST_TIMEOUT_MS = 8000;
-const MAX_REDIRECTS = 5;
-
-function allowedHosts() {
-  const configured = (process.env.RONDA_PROXY_ALLOWED_HOSTS || '')
-    .split(',')
-    .map(host => host.trim().toLowerCase())
-    .filter(Boolean);
-  return new Set([...DEFAULT_ALLOWED_HOSTS, ...configured]);
-}
-
 function json(res, status, message) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -21,31 +7,26 @@ function json(res, status, message) {
 }
 
 function validateTarget(rawTarget) {
-  if (!rawTarget || rawTarget.length > 8192) throw new Error('La URL del destino falta o supera 8 KB.');
+  if (!rawTarget) throw new Error('La URL del destino falta.');
   let target;
   try {
     target = new URL(rawTarget);
   } catch {
     throw new Error('La URL del destino no es válida.');
   }
-  if (target.protocol !== 'https:' || (target.port && target.port !== '443')) {
-    throw new Error('El gateway solo admite destinos HTTPS en el puerto 443.');
+  if (!['http:', 'https:'].includes(target.protocol)) {
+    throw new Error('El gateway admite destinos HTTP y HTTPS.');
   }
-  if (target.username || target.password || target.hash) throw new Error('La URL no puede incluir credenciales ni fragmentos.');
-  if (!allowedHosts().has(target.hostname.toLowerCase())) {
-    throw new Error(`El host ${target.hostname} no está habilitado en el gateway de Ronda.`);
-  }
+  if (target.username || target.password) throw new Error('Quitá las credenciales de la URL y configuralas en Auth o Headers.');
+  target.hash = '';
   return target;
 }
 
 async function readRequestBody(req) {
-  const declared = Number(req.headers['content-length'] || 0);
-  if (declared > MAX_REQUEST_BYTES) throw Object.assign(new Error('El body supera el límite de 4 MiB.'), { status: 413 });
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > MAX_REQUEST_BYTES) throw Object.assign(new Error('El body supera el límite de 4 MiB.'), { status: 413 });
     chunks.push(chunk);
   }
   return size ? Buffer.concat(chunks, size) : undefined;
@@ -85,64 +66,23 @@ function responseHeaders(res, upstream) {
 
 async function readResponseBody(upstream) {
   if (!upstream.body) return Buffer.alloc(0);
-  const reader = upstream.body.getReader();
   const chunks = [];
   let size = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_RESPONSE_BYTES) {
-      await reader.cancel();
-      throw Object.assign(new Error('La respuesta supera el límite de 4 MiB del gateway.'), { status: 502 });
-    }
-    chunks.push(Buffer.from(value));
+  for await (const chunk of upstream.body) {
+    const buffer = Buffer.from(chunk);
+    size += buffer.length;
+    chunks.push(buffer);
   }
   return Buffer.concat(chunks, size);
 }
 
-function redirectMethod(status, method) {
-  if (status === 303 && method !== 'HEAD') return 'GET';
-  if ((status === 301 || status === 302) && method === 'POST') return 'GET';
-  return method;
-}
-
 async function fetchUpstream(target, method, body, headers, followRedirects) {
-  const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
-  let currentTarget = target;
-  let currentMethod = method;
-  let currentBody = body;
-  for (let count = 0; ; count++) {
-    const upstream = await fetch(currentTarget, {
-      method: currentMethod,
-      headers,
-      body: ['GET', 'HEAD'].includes(currentMethod) ? undefined : currentBody,
-      redirect: 'manual',
-      signal
-    });
-    const location = upstream.headers.get('location');
-    if (!followRedirects || ![301, 302, 303, 307, 308].includes(upstream.status) || !location) {
-      return upstream;
-    }
-    if (count >= MAX_REDIRECTS) throw Object.assign(new Error('La API superó el límite de 5 redirects.'), { status: 502 });
-    let nextTarget;
-    try {
-      nextTarget = validateTarget(new URL(location, currentTarget).href);
-    } catch (error) {
-      throw Object.assign(new Error(`Redirect bloqueado: ${error.message}`), { status: 502 });
-    }
-    if (nextTarget.origin !== currentTarget.origin) {
-      headers.delete('Authorization');
-      headers.delete('Cookie');
-    }
-    const nextMethod = redirectMethod(upstream.status, currentMethod);
-    if (nextMethod !== currentMethod) {
-      currentBody = undefined;
-      for (const name of ['content-type', 'content-encoding', 'content-language', 'content-location', 'digest']) headers.delete(name);
-    }
-    currentTarget = nextTarget;
-    currentMethod = nextMethod;
-  }
+  return fetch(target, {
+    method,
+    headers,
+    body: ['GET', 'HEAD'].includes(method) ? undefined : body,
+    redirect: followRedirects ? 'follow' : 'manual'
+  });
 }
 
 async function handler(req, res) {
@@ -180,11 +120,8 @@ async function handler(req, res) {
     responseHeaders(res, upstream);
     res.end(responseBody);
   } catch (error) {
-    json(res, error.status || (error.name === 'TimeoutError' ? 504 : 502), error.name === 'TimeoutError'
-      ? 'La API tardó más de 8 segundos en responder.'
-      : error.message || 'No se pudo completar el request hacia la API.');
-  }
-}
+    json(res, error.status || 502, error.message || 'No se pudo completar el request hacia la API.');
+  }}
 
 module.exports = handler;
-module.exports.config = { api: { bodyParser: false }, maxDuration: 10 };
+module.exports.config = { api: { bodyParser: false }, maxDuration: 300 };
