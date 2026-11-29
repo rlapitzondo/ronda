@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Ronda · API Client",
+  "short_name": "Ronda",
+  "description": "Cliente web para crear y ejecutar solicitudes HTTP.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101313",
+  "theme_color": "#101313",
+  "icons": [
+    { "src": "/ronda-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/ronda-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

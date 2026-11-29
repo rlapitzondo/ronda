@@ -1,10 +1,14 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.84
+**Versión actual:** 0.1.85
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
 
 **Recomendado: [usar Ronda desde el sitio publicado](https://ronda.radargear.tech/).** Ese enlace apunta a la versión que Vercel sirve después de cada publicación, así todos acceden al mismo sitio actualizado sin descargar ni reemplazar archivos. El archivo independiente `index.html` también se puede abrir localmente para trabajar sin conexión o revisar cambios locales.
+
+## Instalar como aplicación
+
+Abrí [ronda.radargear.tech](https://ronda.radargear.tech/) y usá la opción **Instalar Ronda** del navegador para agregarla al escritorio o a la pantalla de inicio. La PWA guarda en caché únicamente la interfaz, el manifest y sus íconos; al tener conexión, consulta la versión más reciente del sitio. Si no hay Internet puede abrirse la interfaz almacenada, pero enviar requests y sincronizar con Google Drive requieren conexión. El workspace continúa guardándose en el almacenamiento local del navegador y la sincronización privada de Drive conserva la misma autorización y condiciones descritas abajo.
 
 ## Requisitos y ejecución
 
