@@ -1,6 +1,6 @@
 # Ronda HTML
 
-**Versión actual:** 0.1.96
+**Versión actual:** 0.1.97
 
 Ronda es un cliente liviano para crear y ejecutar solicitudes HTTP, organizar requests en colecciones y revisar responses. En un espacio nuevo se crea Catálogo API; una migración elimina la colección Autenticación predeterminada de versiones anteriores.
 
@@ -28,6 +28,7 @@ Abrí [ronda.radargear.tech](https://ronda.radargear.tech/) y usá la opción **
 - Importación de espacios de trabajo Ronda completos desde JSON (reemplaza los datos actuales después de confirmar), colecciones JSON exportadas por Ronda o colecciones Postman, y documentos Swagger 2.0 y OpenAPI 3.0 en JSON (`.json`) o YAML (`.yaml`, `.yml`). Se crea un request por operación y se importan el servidor base, los parámetros de path/query/header, cuerpos y ejemplos/defaults compatibles. Se reconocen esquemas Basic, Bearer, OAuth2 y API Key; las credenciales se completan en Ronda. Si detecta SOAP por `SOAPAction`, `application/soap+xml` o un envelope SOAP, Ronda avisa antes de importar; no genera ni valida el envelope y puede requerir revisar URL, `Content-Type` y body XML. Las referencias externas no están habilitadas.
 - Body sin contenido, texto o JSON, `multipart/form-data` con campos de texto y archivos, `application/x-www-form-urlencoded`, binario y GraphQL.
 - Sincronización opcional del espacio completo con Google Drive desde `Espacio de trabajo → ⋯ → Google Drive…`; el archivo se guarda en `Ronda/workspace.json` de la cuenta conectada.
+- Panel lateral de Gemini para consultas sobre HTTP y APIs. La conversación es temporal y no comparte automáticamente workspace, requests ni credenciales. En Vercel debe configurarse `GEMINI_API_KEY` como variable de entorno; opcionalmente, `GEMINI_MODEL` permite elegir el modelo (por defecto `gemini-flash-latest`). El uso de la API se factura o limita según el proyecto de Google AI Studio asociado a la clave. El endpoint aplica un límite básico por IP en memoria por instancia; no reemplaza un límite global de uso/facturación.
 - Autenticación por solicitud: ninguna, Bearer, Basic Auth con usuario y contraseña separados, o API Key en header/query.
 - Pestañas de respuesta para Body, Cookies, Headers y Variables; Body incluye un botón Copiar para llevar el contenido visible al portapapeles. Variables muestra una grilla por ámbito, valor y precedencia, con capturas al enviar (después del script previo) y luego del script de respuesta. Los resultados, el cURL y las variables capturadas se conservan por request durante la sesión; al volver a una solicitud se restaura su última ejecución. Limpiar borra también esas capturas.
 - Variables globales, de entorno, de colección y locales; historial de solicitudes; paginación asistida; scripts previos y posteriores; visor Network y consola con panel inferior ocultable y ajustable en altura; lateral, panel cURL, división Network/detalle y paneles editor/Response ajustables mediante divisores arrastrables; generación de cURL; y descarga de respuestas a archivo.
